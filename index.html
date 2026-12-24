@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedQ — Medical Question Bank</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><div class="shell">
+<aside class="sidebar"><div class="brand">✚ MedQ <small>QUESTION BANK</small></div>
+<nav><button class="nav active" data-view="home">⌂ Dashboard</button><button class="nav" data-view="upload">＋ Upload questions</button></nav>
+<div class="side-label">MY QUESTION BANKS</div><div id="bank-list"></div>
+<div class="side-foot">Your study progress is saved on this server.</div></aside>
+<main><header><div><span class="eyebrow">MEDICAL LEARNING PLATFORM</span><h1 id="page-title">Your question banks</h1></div><span class="status">● LOCAL DATABASE</span></header>
+<section id="home-view"><div class="welcome"><div><h2>Study smarter. Understand deeper.</h2><p>Upload a question file to create a reusable interactive exam.</p></div><button class="primary" onclick="showView('upload')">＋ Add question file</button></div>
+<div class="stats"><div><small>QUESTION BANKS</small><strong id="bank-count">0</strong></div><div><small>QUESTIONS IMPORTED</small><strong id="question-count">0</strong></div><div><small>STUDY PROGRESS</small><strong id="progress-count">0%</strong></div></div>
+<h3>Your libraries</h3><div id="bank-cards" class="bank-cards"><div class="empty">No question banks yet. Upload your first file to begin.</div></div></section>
+<section id="upload-view" hidden><div class="panel upload-panel"><h2>Import a question file</h2><p class="muted">Each upload creates its own permanent question bank. Original question and choice text is stored separately from AI-generated explanations.</p>
+<label class="drop" for="file"><span class="upload-icon">⇧</span><b>Choose a file or drop it here</b><small>PDF · DOCX · PPTX · JPG · PNG · WEBP · TXT · MD · Max 40 MB</small><input id="file" type="file" accept=".pdf,.docx,.pptx,.jpg,.jpeg,.png,.webp,.tif,.tiff,.bmp,.txt,.md"></label>
+<div id="upload-status" class="muted"></div><button id="upload-btn" class="primary" disabled>Upload and build question bank</button>
+<div class="notice">⚠ Scanned PDFs and images require Tesseract OCR on the server. Always compare extracted text with the original, especially diagrams, tables, and unclear scans.</div></div></section>
+<section id="exam-view" hidden><div class="exam-top"><button class="ghost" onclick="showView('home')">← All banks</button><span id="exam-bank-name"></span></div>
+<div class="exam-layout"><div class="question-area"><div class="q-meta"><span id="q-counter"></span><span id="q-progress"></span><button id="flag-btn" class="ghost">☆ Flag</button></div>
+<div class="progress"><div id="progress-bar"></div></div><article class="panel question"><div class="source-tag">ORIGINAL QUESTION · VERBATIM</div><div id="stem" class="stem"></div><div id="choices"></div>
+<div class="actions"><button id="prev" class="ghost">Previous</button><button id="submit" class="primary">Submit answer</button><button id="next" class="primary">Next →</button></div>
+<div id="feedback"></div></article></div>
+<aside class="exam-side panel"><h3>Question navigator</h3><div id="q-grid"></div><hr><h3>Study modes</h3><div class="mode-list"><button data-mode="all">All questions</button><button data-mode="incorrect">Incorrect</button><button data-mode="flagged">Flagged</button><button data-mode="retry">Retry incorrect</button><button data-mode="random">Random order</button></div><div id="score-box"></div></aside></div></section>
+</main></div><script src="/static/app.js"></script></body></html>
